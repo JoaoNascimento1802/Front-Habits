@@ -1,38 +1,245 @@
+/* Estilos Globais e Variáveis */
+:root {
+    --primary-color: #6a5acd; /* Roxo/Lilás */
+    --primary-hover-color: #5a4ab9;
+    --background-color: #f0f2f5;
+    --card-background-color: #ffffff;
+    --text-color: #333;
+    --text-color-light: #666;
+    --border-color: #e8e8e8;
+    --delete-color: #e74c3c;
+    --delete-hover-color: #c0392b;
+    --status-nao-iniciada: #f1c40f; /* Amarelo */
+    --status-em-andamento: #3498db; /* Azul */
+    --status-concluida: #2ecc71;   /* Verde */
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
 .App {
-  text-align: center;
+    text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Botões */
+button {
+    font-family: var(--font-family);
+    border-radius: 8px;
+    border: 1px solid transparent;
+    padding: 0.6em 1.2em;
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.button-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+.button-primary:hover {
+    background-color: var(--primary-hover-color);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Painel Principal (Dashboard) */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
 }
 
-.App-link {
-  color: #61dafb;
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.dashboard-header h1 {
+    font-weight: 600;
+    color: var(--primary-color);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.dashboard-main {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.calendar-view, .tasks-view {
+    background-color: var(--card-background-color);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+h2 {
+    margin-top: 0;
+    font-weight: 600;
+    color: #333;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Lista de Tarefas */
+.tasks-list {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.no-tasks-message {
+    color: #999;
+    font-style: italic;
+    padding: 20px;
+    text-align: center;
+}
+
+/* CARD DE TAREFA (TaskItem) - NOVO VISUAL */
+.task-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-left: 5px solid;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.task-card.status-nao-iniciada { border-left-color: var(--status-nao-iniciada); }
+.task-card.status-em-andamento { border-left-color: var(--status-em-andamento); }
+.task-card.status-concluida { 
+    border-left-color: var(--status-concluida); 
+    background-color: #f9f9f9;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.card-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.task-card.status-concluida .card-header h3 {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+.card-description {
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+.card-footer select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: #fdfdfd;
+}
+.delete-button {
+    background: none;
+    border: none;
+    color: var(--delete-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.2s;
+}
+.delete-button:hover {
+    color: var(--delete-hover-color);
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.modal-content form { display: flex; flex-direction: column; gap: 15px; }
+.modal-content input, .modal-content textarea {
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: var(--font-family);
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+
+/* Calendário */
+.react-calendar {
+    width: 100% !important;
+    border: none !important;
+    border-radius: 8px;
+    font-family: var(--font-family);
+}
+.react-calendar__tile--active {
+    background: var(--primary-color) !important;
+    color: white !important;
+}
+.react-calendar__tile--now {
+    background: #e6e6e6 !important;
+}
+.selected-date {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    border-radius: 8px !important;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .dashboard-main {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 480px) {
+    .dashboard-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    .card-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
 }
