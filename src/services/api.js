@@ -1,10 +1,12 @@
 import axios from 'axios';
 
-const API_URL = 'https://habits-java.onrender.com';
+// A URL base agora inclui o caminho /api/habits que estava faltando.
+const API_URL = 'https://habits-java.onrender.com/api/habits';
 
 const api = axios.create({
     baseURL: API_URL,
 });
+
 
 export const getTasksByDate = (date) => {
     const formattedDate = date.toISOString().split('T')[0];
